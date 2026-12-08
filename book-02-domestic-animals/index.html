@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Үй жануарлары мен төлдері — Интерактивті Монтессори кітабы (2–4 жас, 20×20 см)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4ECD8;
+      --paper-light: #FAF6EC;
+      --ink: #231E1A;
+      --ink-soft: #52463D;
+      --accent: #A94719;
+      --accent-bright: #D46524;
+      --forest: #2C5A38;
+      --amber-bg: #FFF4E0;
+      --board-edge: #DDD2BA;
+      --book-h: 540px;
+      --fit: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(ellipse at 50% 35%, #ECE4D2 0%, #D2C8B2 65%, #BBAE97 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Safari only honours the prefixed property: keep the selectable blocks selectable there too */
+    .parent-drawer, .montessori-fact, .glossary-table { -webkit-user-select: text; }
+
+    .board-spread img, .board-cover img { -webkit-touch-callout: none; -webkit-user-drag: none; }
+
+    /* ================= TOP FLOATING TOOLBAR ================= */
+    .toolbar {
+      background: rgba(250, 246, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(35, 30, 26, 0.12);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(35, 30, 26, 0.08);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title h1 {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .brand-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(35, 30, 26, 0.16);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.09); }
+    .btn.active { background: var(--ink); color: #FAF6EC; border-color: var(--ink); }
+    .btn.forest-active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .btn.muted { background: #EFE6D5; color: var(--ink-soft); }
+    .btn.accent-btn { background: var(--accent-bright); color: #fff; border-color: var(--accent-bright); }
+
+    /* ================= READER STAGE ================= */
+    main.book-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-viewport {
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.mode-flip .book-viewport {
+      min-height: calc(var(--book-h) * var(--fit) + 22px);
+    }
+
+    body.mode-scroll .book-viewport {
+      display: block;
+    }
+
+    body.mode-flip .book-slide { display: none; }
+    body.mode-flip .book-slide.current { display: block; }
+    body.mode-flip .book-slide.current.anim-next {
+      animation: pageNext 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.mode-flip .book-slide.current.anim-prev {
+      animation: pagePrev 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageNext {
+      from { opacity: 0.4; transform: translateX(24px) scale(0.985); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes pagePrev {
+      from { opacity: 0.4; transform: translateX(-24px) scale(0.985); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    body.mode-scroll .book-slide {
+      display: block;
+      margin: 0 auto 44px;
+    }
+    body.mode-scroll .flip-controls,
+    body.mode-scroll .side-nav,
+    body.mode-scroll .parent-drawer,
+    body.mode-scroll #btn-parent { display: none !important; }
+
+    .slide-caption {
+      display: none;
+      max-width: 1080px;
+      margin: 0 auto 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+    body.mode-scroll .slide-caption { display: flex; justify-content: space-between; }
+
+    .side-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(35, 30, 26, 0.16);
+      background: rgba(250, 246, 236, 0.9);
+      color: var(--ink);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(35, 30, 26, 0.16);
+      z-index: 40;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .side-nav:hover:not(:disabled) {
+      transform: translateY(-50%) scale(1.08);
+      background: var(--forest);
+      color: #fff;
+    }
+    .side-nav:disabled { opacity: 0.25; cursor: default; }
+    .side-nav.prev { left: 4px; }
+    .side-nav.next { right: 4px; }
+
+    /* ================= FLIPBOOK NAVIGATION ================= */
+    .flip-controls {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-arrow {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #FAF6EC;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(35,30,26,0.18);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .nav-arrow:hover:not(:disabled) { transform: scale(1.03); background: var(--forest); }
+    .nav-arrow:disabled { opacity: 0.3; cursor: default; }
+
+    .page-indicator {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--ink);
+      min-width: 240px;
+      text-align: center;
+    }
+
+    .dots-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(35,30,26,0.2);
+      background: rgba(250,246,236,0.85);
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .dot.active {
+      background: var(--accent-bright);
+      color: #fff;
+      border-color: var(--accent-bright);
+      transform: scale(1.12);
+    }
+
+    /* ================= PARENT HELPER DRAWER (OUTSIDE BOOK) ================= */
+    .parent-drawer {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      margin-top: 14px;
+      background: rgba(250, 246, 236, 0.96);
+      border: 1.5px solid rgba(44, 90, 56, 0.28);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 10px 26px rgba(35, 30, 26, 0.12);
+      user-select: text;
+    }
+    .parent-drawer.open { display: block; animation: pageNext 0.2s ease; }
+
+    .parent-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .parent-drawer-head strong {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+    }
+    .parent-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .parent-grid .p-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .parent-tip {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(35, 30, 26, 0.16);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Finger-sized navigation on touch screens */
+    @media screen and (pointer: coarse) {
+      .nav-arrow { padding: 11px 20px; }
+      .dots-row { gap: 8px; }
+      .dot { width: 36px; height: 36px; font-size: 12.5px; }
+      .parent-drawer-head .btn { padding: 8px 14px !important; font-size: 12.5px !important; }
+    }
+
+    /* ================= COVER (20x20 cm, 1:1) ================= */
+    .cover-wrap {
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    .board-cover {
+      position: relative;
+      height: var(--book-h);
+      width: var(--book-h);
+      border-radius: 8px 26px 26px 8px;
+      overflow: hidden;
+      background: var(--paper-light);
+      box-shadow:
+        -8px 0 0 #3C332C,
+        3px 3px 0 #FAF5E8,
+        5px 5px 0 #DED4BE,
+        7px 7px 0 #CBBFA6,
+        0 24px 48px rgba(35, 30, 26, 0.28);
+    }
+
+
+    .board-cover.back-cover {
+      border-radius: 26px 8px 8px 26px;
+      box-shadow:
+        8px 0 0 #3C332C,
+        -3px 3px 0 #FAF5E8,
+        -5px 5px 0 #DED4BE,
+        -7px 7px 0 #CBBFA6,
+        0 24px 48px rgba(35, 30, 26, 0.28);
+    }
+
+    .board-cover img.bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .board-cover::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 20px; width: 5px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.18), rgba(255,255,255,0.32), rgba(0,0,0,0.05));
+      z-index: 5;
+      pointer-events: none;
+    }
+    .board-cover.back-cover::before { left: auto; right: 20px; }
+
+    .cover-typography {
+      position: absolute;
+      top: 5%; left: 7%; right: 6%;
+      text-align: center;
+      z-index: 4;
+    }
+
+    .cover-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      background: rgba(250, 246, 236, 0.92);
+      border: 1.5px solid rgba(44, 90, 56, 0.35);
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .cover-title-main {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      font-size: 33px;
+      line-height: 1.06;
+      color: var(--ink);
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .cover-title-main .accent-word { color: var(--accent); }
+    .cover-title-connector {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      color: var(--ink-soft);
+      margin: 4px 0;
+    }
+    .cover-subtitle {
+      margin-top: 5px;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* ================= SPREAD (40x20 cm, 2:1 Layflat) ================= */
+    .board-spread {
+      position: relative;
+      height: var(--book-h);
+      width: calc(var(--book-h) * 2);
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--paper-light);
+      box-shadow:
+        -3px 0 0 #E4DAC4,
+        3px 0 0 #E4DAC4,
+        0 6px 0 #DFD4BC,
+        0 10px 0 #CBBFA5,
+        0 26px 54px rgba(35, 30, 26, 0.26);
+    }
+
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(35, 30, 26, 0.028) 1px, transparent 0);
+      background-size: 16px 16px;
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    /* Center layflat crease at 50% */
+    .board-spread::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 22px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(35,30,26,0) 0%,
+        rgba(35,30,26,0.11) 46%,
+        rgba(255,255,255,0.4) 52%,
+        rgba(35,30,26,0.05) 60%,
+        rgba(35,30,26,0) 100%
+      );
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .spread-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spread-bg-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .art-hotspot {
+      position: absolute;
+      z-index: 11;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .art-hotspot:hover {
+      box-shadow: 0 0 0 2px rgba(212, 101, 36, 0.38);
+    }
+    @media (hover: none) {
+      .art-hotspot:hover { box-shadow: none; }
+    }
+    .art-hotspot.pulse-hit {
+      animation: hotspotPulse 0.65s ease-out;
+    }
+    @keyframes hotspotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(212, 101, 36, 0.65); transform: scale(0.98); }
+      60% { box-shadow: 0 0 0 14px rgba(212, 101, 36, 0); transform: scale(1.02); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 101, 36, 0); transform: scale(1); }
+    }
+
+    @keyframes kidHop {
+      0%, 100% { transform: translateY(0); }
+      35% { transform: translateY(-10px) rotate(-2deg); }
+      70% { transform: translateY(-4px) rotate(1deg); }
+    }
+    .hopping { animation: kidHop 0.7s ease-out; }
+
+    .page-num {
+      position: absolute;
+      bottom: 3.2%;
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(35, 30, 26, 0.55);
+      z-index: 16;
+    }
+    .page-num.left { left: 3%; }
+    .page-num.right { right: 3%; }
+    .page-num.light { color: rgba(255,255,255,0.92); text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
+
+    /* ================= STORY COLUMN & 3-LAYER BLOCKS ================= */
+    .left-column {
+      position: absolute;
+      top: 6.5%;
+      bottom: 8%;
+      left: 3.6%;
+      width: 41.8%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .spread-heading {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.14;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .speech-trigger {
+      background: var(--amber-bg);
+      border: 1.5px solid rgba(212, 101, 36, 0.3);
+      border-left: 6px solid var(--accent-bright);
+      padding: 10px 13px;
+      border-radius: 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .speech-trigger:hover {
+      transform: scale(1.015);
+      box-shadow: 0 6px 16px rgba(169, 71, 25, 0.14);
+    }
+    .speech-trigger.is-playing {
+      background: #FFE9C6;
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(212, 101, 36, 0.18);
+    }
+
+    .speech-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .speech-header .tag {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .sound-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--accent-bright);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .speech-trigger.is-playing .eq-bars { display: inline-flex; }
+    .speech-trigger.is-playing .spk-icon { display: none; }
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      background: #fff;
+      border-radius: 2px;
+      animation: eqDance 0.55s ease-in-out infinite alternate;
+    }
+    .eq-bars i:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bars i:nth-child(3) { animation-delay: 0.34s; }
+
+    @keyframes eqDance {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    .speech-trigger .phrase {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+
+    .montessori-fact {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.48;
+      user-select: text;
+    }
+    .montessori-fact strong { color: var(--accent); font-weight: 800; }
+
+    .dialog-prompt {
+      background: rgba(44, 90, 56, 0.09);
+      border: 1.5px dashed rgba(44, 90, 56, 0.42);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest);
+      margin-top: 8px;
+    }
+
+    /* Callouts & Species Tags (always direct children of .board-spread) */
+    .callout {
+      pointer-events: none; /* a tap on the label goes to the art hotspot underneath */
+      position: absolute;
+      z-index: 12;
+      background: rgba(250, 246, 236, 0.95);
+      border: 1.5px solid rgba(35, 30, 26, 0.24);
+      padding: 3.5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      white-space: nowrap;
+    }
+    .callout::before {
+      content: "";
+      display: inline-block;
+      width: 6.5px; height: 6.5px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .species-tag {
+      pointer-events: none;
+      position: absolute;
+      z-index: 12;
+      background: rgba(35, 30, 26, 0.78);
+      color: #FAF6EC;
+      padding: 3.5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Right-half naturalistic Montessori SVG sketch stage (for spreads awaiting final gouache) */
+    .right-art-stage {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 50%;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .right-art-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .interactive-hint {
+      position: absolute;
+      top: 4%;
+      right: 3%;
+      z-index: 14;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 244, 224, 0.95);
+      border: 1.5px solid var(--accent-bright);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* ================= SPREAD 10: WATERCOLOR CARDS + PARENT GLOSSARY ================= */
+    .spread-10-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper-light);
+    }
+
+    .half-page {
+      padding: 4.2% 5.5% 6.4%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .half-page.parent-side { background: #EFE6D0; }
+
+    .wc-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .wc-card {
+      background: #fff;
+      border: 2px solid #E2D7BE;
+      border-radius: 11px;
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+    @media (hover: hover) {
+      .wc-card:hover { transform: translateY(-3px) scale(1.03); border-color: var(--forest); }
+    }
+    .wc-card.picked {
+      transform: translateY(-3px) scale(1.03);
+      border-color: var(--forest);
+    }
+    .wc-card img {
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      display: block;
+    }
+    .wc-card .lbl {
+      font-size: 10.8px;
+      font-weight: 900;
+      padding: 4px 3px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.6px;
+      margin: 3px 0 6px;
+      user-select: text;
+    }
+    .glossary-table td {
+      padding: 2.8px 4px;
+      border-bottom: 1px solid rgba(35,30,26,0.1);
+    }
+    .glossary-table td.kk { font-weight: 900; color: var(--ink); }
+    .glossary-table td.snd { font-style: italic; color: var(--accent); font-weight: 700; }
+    .glossary-table td.ru { color: var(--ink-soft); }
+
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: #FAF6EC;
+      border: 1.5px solid #D9CCB0;
+      padding: 8px 12px;
+      border-radius: 13px;
+    }
+    .qr-code-svg { width: 54px; height: 54px; flex-shrink: 0; display: block; }
+    .qr-box h4 { font-size: 12px; font-weight: 900; }
+    .qr-box p { font-size: 10.3px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* ================= BACK COVER ================= */
+    .back-cover-inner {
+      position: absolute;
+      inset: 0;
+      padding: 9% 11% 8% 8.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 50% 30%, #FAF6EC 0%, #EDE2C8 100%);
+    }
+
+    /* ================= PRINT TO VECTOR PDF ================= */
+    @media print {
+      @page { size: 400mm 200mm; margin: 0; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      .toolbar, .flip-controls, .parent-drawer, .side-nav,
+      .slide-caption, .interactive-hint, .sound-badge,
+      .isbn-placeholder { display: none !important; }
+      /* Screen-only book simulation: the fake layflat crease, the cover spine highlight and the paper-grain dots are not printed */
+      .board-spread::after, .board-cover::before, .paper-grain { display: none !important; }
+      .wc-card, .wc-card.picked { transform: none !important; border-color: #E2D7BE !important; }
+      main.book-container { max-width: none !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+      .book-viewport { display: block !important; min-height: 0 !important; }
+      .book-slide {
+        display: block !important;
+        width: 400mm !important;
+        height: 200mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        position: relative !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .book-slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      /* Scale 1080x540 px design 1:1 to exact 400x200 mm (400mm = 1511.811 CSS px => 1511.811/1080 = 1.399825) */
+      .board-spread {
+        max-width: none !important;
+        width: 1080px !important;
+        height: 540px !important;
+        margin: 0 !important;
+        zoom: 1 !important;
+        transform: scale(1.399825) !important;
+        transform-origin: 0 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .cover-wrap {
+        max-width: none !important;
+        width: 200mm !important;
+        height: 200mm !important;
+        margin: 0 auto !important;
+        overflow: hidden !important;
+      }
+      .board-cover {
+        width: 540px !important;
+        height: 540px !important;
+        margin: 0 !important;
+        zoom: 1 !important;
+        transform: scale(1.399825) !important;
+        transform-origin: 0 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+
+    /* ================= FIT-TO-SCREEN (phones, tablets, laptops, TVs) =================
+       The book is always laid out at its design size (spread 1080x540 px, cover 540x540 px)
+       and scaled as a whole with `zoom: var(--fit)`; fitBook() in the script sets --fit.
+       Print ignores all of this and keeps the millimetre sizes above. */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { -webkit-tap-highlight-color: transparent; }
+    .home-link { text-decoration: none; }
+
+    @media screen {
+      main.book-container { max-width: none; }
+      .board-cover, .board-spread { zoom: var(--fit); }
+      .btn, .nav-arrow, .dot, .side-nav, .speech-trigger, .art-hotspot { touch-action: manipulation; }
+
+      /* Phone held upright: one page of the spread at a time (fitBook() adds .page-mode) */
+      body.page-mode.mode-flip .book-slide.is-spread {
+        width: calc(540px * var(--fit));
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: calc(22px * var(--fit));
+        box-shadow: 0 5px 0 #DFD4BC, 0 18px 36px rgba(35, 30, 26, 0.24);
+      }
+      body.page-mode.mode-flip .is-spread .board-spread {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        transition: margin-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      body.page-mode.mode-flip .is-spread.show-right .board-spread { margin-left: -540px; }
+
+      /* Phone held sideways: the spread takes the whole screen, the toolbar scrolls away */
+      body.compact .toolbar { position: static; }
+      body.compact main.book-container { padding-top: 7px; }
+    }
+
+    @media screen and (max-width: 919px) {
+      .side-nav { display: none; }
+      .parent-grid { grid-template-columns: 1fr; }
+      main.book-container { padding: 10px 10px 22px; }
+      .dots-row { max-width: 100%; }
+    }
+
+    @media screen and (max-width: 640px) {
+      .toolbar { position: static; padding: 8px 10px; gap: 7px; }
+      .brand-title { gap: 7px; }
+      .brand-title h1 { display: none; }
+      #btn-flip, #btn-scroll, #btn-fs, .toolbar .btn[onclick*="print"] { display: none; }
+      .flip-controls { width: 100%; gap: 8px; }
+      .nav-row { width: 100%; flex-wrap: wrap; gap: 6px 8px; justify-content: space-between; }
+      .page-indicator { order: -1; flex-basis: 100%; min-width: 0; font-size: 12.5px; }
+      .nav-arrow { padding: 9px 16px; font-size: 13px; white-space: nowrap; }
+      .dots-row { gap: 4px; }
+      .dot { width: 24px; height: 24px; font-size: 10.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.mode-flip .book-slide.current.anim-next,
+      body.mode-flip .book-slide.current.anim-prev { animation: none; }
+      body.page-mode.mode-flip .is-spread .board-spread { transition: none; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EC'/%3E%3Cpath d='M32 20c-6-4-13-5-20-4v28c7-1 14 0 20 4z' fill='%23D46524'/%3E%3Cpath d='M32 20c6-4 13-5 20-4v28c-7-1-14 0-20 4z' fill='%232C5A38'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://pi1egrim.github.io/kazakh-books/book-02-domestic-animals/" />
+  <meta property="og:type" content="book" />
+  <meta property="og:title" content="Үй жануарлары мен төлдері — Интерактивті Монтессори кітабы (2–4 жас, 20×20 см)" />
+  <meta property="og:description" content="Книга-картонка 20×20 см по методу Монтессори для раннего запуска казахской речи у малышей 2–4 лет." />
+  <meta property="og:url" content="https://pi1egrim.github.io/kazakh-books/book-02-domestic-animals/" />
+  <meta property="og:image" content="https://pi1egrim.github.io/kazakh-books/book-02-domestic-animals/assets/cover_art.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body class="mode-flip">
+
+  <!-- TOP FLOATING TOOLBAR -->
+  <header class="toolbar">
+    <div class="brand-title">
+      <a class="btn home-link" href="../" title="Барлық кітаптар">← Кітаптар</a>
+      <span class="brand-pill">МОНТЕССОРИ • 2–4 ЖАС</span>
+      <h1>Үй жануарлары мен төлдері (20×20 см)</h1>
+    </div>
+    <div class="mode-buttons">
+      <button class="btn active" id="btn-flip" onclick="setMode('flip')">📖 Режим книги</button>
+      <button class="btn" id="btn-scroll" onclick="setMode('scroll')">🗂 Все развороты</button>
+      <button class="btn" id="btn-parent" onclick="toggleParentDrawer()">💬 Подсказка родителю</button>
+      <button class="btn" id="btn-mute" onclick="toggleMute()">🔊 Звук: вкл</button>
+      <button class="btn" id="btn-fs" onclick="toggleFullscreen()">⛶ На весь экран</button>
+      <button class="btn accent-btn" onclick="window.print()">🖨 PDF</button>
+    </div>
+  </header>
+
+  <main class="book-container">
+    <div class="book-viewport">
+
+      <button class="side-nav prev" id="side-prev" onclick="prevSlide()" aria-label="Алдыңғы бет">‹</button>
+      <button class="side-nav next" id="side-next" onclick="nextSlide()" aria-label="Келесі бет">›</button>
+
+      <!-- ==================== SLIDE 0: FRONT COVER ==================== -->
+      <section class="book-slide current" data-title="Алдыңғы мұқаба"
+        data-ru-phrase="Домашние животные и их детёныши — друзья в ауле."
+        data-ru-fact="Книга-картонка 20×20 см по методу Монтессори для раннего запуска казахской речи у малышей 2–4 лет."
+        data-ru-tip="Рассмотрите обложку вместе с малышом и назовите героев по-казахски: Бие мен құлыншақ (кобыла и жеребёнок), Қошақан (ягнёнок), Марғау (котёнок), Киіз үй (юрта).">
+        <div class="slide-caption"><span>Алдыңғы мұқаба — Передняя обложка (20 × 20 см)</span><span>Готовая акварель</span></div>
+        <div class="cover-wrap">
+          <div class="board-cover" onclick="nextSlide()" style="cursor:pointer;">
+            <img class="bg-img" src="assets/cover_art.jpg" alt="Үй жануарлары мен төлдері" />
+            <div class="cover-typography">
+              <span class="cover-pill">Монтессори әдісімен • 2–4 жас</span>
+              <h2 class="cover-title-main">
+                <span class="accent-word">ҮЙ ЖАНУАРЛАРЫ</span>
+                <span class="cover-title-connector">— М Е Н —</span>
+                ТӨЛДЕРІ
+              </h2>
+              <div class="cover-subtitle">Ауылдағы достар</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 1: SPREAD 1 (HEN, ROOSTER & 3 CHICKS) ==================== -->
+      <section class="book-slide" data-title="1–2-бет: Тауық пен балапандар"
+        data-ru-phrase="Пи-пи! Смотри, жёлтый цыплёнок!"
+        data-ru-fact="В ауле наступило утро! Мама-курица квохчет «Кыт-кыт!» и зовёт своих цыплят. Маленькие цыплята пищат «Шик-шик!» и клюют зёрнышки."
+        data-ru-tip="Нажмите на цыплят, чтобы услышать их писк, повторите «Шиқ-шиқ!» и посчитайте трёх жёлтых цыплят пальчиком: «Бір, екі, үш!»">
+        <div class="slide-caption"><span>Разворот 1 (Стр. 1–2) — Тауық пен балапандар</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_01_hen_chicks.jpg" alt="Тауық, әтеш және үш сары балапан" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 38%, rgba(250,246,236,0) 48%); z-index:2; pointer-events:none;"></div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Ауыл таңы</div>
+              <h3 class="spread-heading">Тауық пен балапандар</h3>
+
+              <div class="speech-trigger" data-sound="01_chicks_chirp" onclick="pulseHotspot('chicks-hotspot', '01_chicks_chirp', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Шиқ-шиқ!
+                  </span>
+                </div>
+                <div class="phrase">«Шиқ-шиқ! Қарашы, сары балапан!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Ауылда таң атты! Ана <strong>тауық</strong> «Қыт-қыт!» деп балапандарын шақырады. Кішкентай <strong>балапандар</strong> «Шиқ-шиқ!» деп шиқылдап, дән шоқиды.
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Балапан қалай шиқылдайды? Айтшы: «Шиқ-шиқ!» Балапандарды бірге санайық: «Бір, екі, үш!»
+            </div>
+          </div>
+
+          <div id="chicks-hotspot" class="art-hotspot" style="top: 63%; left: 58%; width: 24%; height: 28%;" onclick="pulseHotspot('chicks-hotspot', '01_chicks_chirp', null)"></div>
+
+          <div class="callout" style="top: 26%; left: 56%;">Әтеш</div>
+          <div class="callout" style="top: 34%; left: 83%;">Ана тауық</div>
+          <div class="callout" style="bottom: 7%; left: 62%;">Үш балапан</div>
+
+          <span class="page-num left">1</span>
+          <span class="page-num right">2</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: SPREAD 2 (CAT & KITTEN — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="3–4-бет: Мысық пен марғау"
+        data-ru-phrase="Мяу-мяу! Маленький котёнок, иди сюда!"
+        data-ru-fact="Детёныш кошки — котёнок (марғау). Котёнок мяукает «Мяу!» и пьёт тёплое молоко. Шёрстка у пухленького котёнка мягкая-премягкая!"
+        data-ru-tip="Погладьте котёнка на картинке, скажите «Жұмсақ!» (мягкий) и позовите его: «Марғау, бері кел!» (Котёнок, иди сюда!).">
+        <div class="slide-caption"><span>Разворот 2 (Стр. 3–4) — Мысық пен марғау</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_02_cat_kitten.jpg" alt="Ана мысық, марғау және сүт құйылған ыдыс" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 36%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="interactive-hint">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
+            Марғауды сипа!
+          </div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Үйдегі дос</div>
+              <h3 class="spread-heading">Мысық пен марғау</h3>
+
+              <div class="speech-trigger" data-sound="02_kitten_meow" onclick="pulseHotspot('kitten-hotspot', '02_kitten_meow', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Мияу!
+                  </span>
+                </div>
+                <div class="phrase">«Мияу-мияу! Кішкентай марғау, бері кел!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Мысықтың баласы&nbsp;— <strong>марғау</strong>. Марғау «Мияу!» деп мияулап, жылы <strong>сүт</strong> ішеді. Томпақ марғаудың жүні жұп-жұмсақ!
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Марғау қалай мияулайды? Айтшы: «Мияу-мияу!» Ақ сүт қайда? Көрсетші!
+            </div>
+          </div>
+
+          <div id="kitten-hotspot" class="art-hotspot" style="top: 39%; left: 53%; width: 22%; height: 34%;" onclick="pulseHotspot('kitten-hotspot', '02_kitten_meow', null)"></div>
+
+          <div class="callout" style="top: 27%; left: 80%;">Ана мысық</div>
+          <div class="callout" style="top: 36%; left: 53.5%;">Марғау</div>
+          <div class="callout" style="bottom: 18%; left: 66%;">Ақ сүт</div>
+
+          <span class="page-num left">3</span>
+          <span class="page-num right">4</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: SPREAD 3 (KAZAKH TOBET DOG & PUPPY — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="5–6-бет: Ит пен күшік"
+        data-ru-phrase="Гав-гав! Ура, маленький щенок!"
+        data-ru-fact="Детёныш собаки — щенок (күшік). Большой пёс тобет охраняет дом и двор. А маленький щенок лает «Гав-гав!» и виляет хвостиком."
+        data-ru-tip="Попросите ребёнка полаять, как щенок: «Ауп-ауп!», а затем показать ушки (құлағы) и хвостик (құйрығы) щенка.">
+        <div class="slide-caption"><span>Разворот 3 (Стр. 5–6) — Ит пен күшік (Қазақы төбет)</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_03_tobet_puppy.jpg" alt="Қазақы төбет ит пен кішкентай күшік" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 36%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Адал күзетші</div>
+              <h3 class="spread-heading">Ит пен күшік</h3>
+
+              <div class="speech-trigger" data-sound="03_puppy_bark" onclick="pulseHotspot('puppy-hotspot', '03_puppy_bark', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Ауп-ауп!
+                  </span>
+                </div>
+                <div class="phrase">«Ауп-ауп! Алақай, кішкентай күшік!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Иттің баласы&nbsp;— <strong>күшік</strong>. Үлкен <strong>төбет</strong> ит үй мен ауланы күзетеді. Ал кішкентай күшік «Ауп-ауп!» деп үріп, құйрығын бұлғайды.
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Күшік қалай үреді? Айтшы: «Ауп-ауп!» Күшіктің құйрығы мен құлағы қайда? Көрсетші!
+            </div>
+          </div>
+
+          <div id="puppy-hotspot" class="art-hotspot" style="top: 55%; left: 68%; width: 19%; height: 36%;" onclick="pulseHotspot('puppy-hotspot', '03_puppy_bark', null)"></div>
+
+          <div class="callout" style="top: 24%; left: 58%;">Төбет ит</div>
+          <div class="callout" style="bottom: 7%; left: 73%;">Күшік</div>
+
+          <span class="page-num left">5</span>
+          <span class="page-num right">6</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: SPREAD 4 (COW & CALF — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="7–8-бет: Сиыр мен бұзау"
+        data-ru-phrase="Му-у! Телёночек мой, иди сюда!"
+        data-ru-fact="Детёныш коровы — телёнок (бұзау). Мама-корова мычит «Му-у!» и зовёт своего телёнка. Корова ест зелёную траву и даёт нам вкусное белое молоко."
+        data-ru-tip="Помычите вместе с малышом: «Мө-ө!» и найдите на картинке маленького телёнка (бұзау) и зелёную траву (көк шөп).">
+        <div class="slide-caption"><span>Разворот 4 (Стр. 7–8) — Сиыр мен бұзау</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_04_cow_calf.jpg" alt="Ана сиыр мен кішкентай бұзау" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 36%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Төрт түлік</div>
+              <h3 class="spread-heading">Сиыр мен бұзау</h3>
+
+              <div class="speech-trigger" data-sound="04_cow_moo" onclick="pulseHotspot('calf-hotspot', '04_cow_moo', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Мө-ө!
+                  </span>
+                </div>
+                <div class="phrase">«Мө-ө! Бұзауым, бері кел!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Сиырдың төлі&nbsp;— <strong>бұзау</strong>. Ана <strong>сиыр</strong> «Мө-ө!» деп мөңіреп, бұзауын шақырады. Сиыр көк шөп жейді, бізге дәмді ақ сүт береді.
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Сиыр қалай мөңірейді? Айтшы: «Мө-ө!» Кішкентай бұзау қайда? Көрсетші!
+            </div>
+          </div>
+
+          <div id="calf-hotspot" class="art-hotspot" style="top: 40%; left: 53%; width: 22%; height: 46%;" onclick="pulseHotspot('calf-hotspot', '04_cow_moo', null)"></div>
+
+          <div class="callout" style="top: 15%; left: 82%;">Ана сиыр</div>
+          <div class="callout" style="top: 37%; left: 54%;">Бұзау</div>
+          <div class="callout" style="bottom: 8%; left: 76%;">Көк шөп</div>
+
+          <span class="page-num left">7</span>
+          <span class="page-num right">8</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 5: SPREAD 5 (EWE & FLUFFY WHITE LAMB — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="9–10-бет: Қой мен қошақан"
+        data-ru-phrase="Бе-е, бе-е! Беги, белый ягнёночек!"
+        data-ru-fact="Детёныш овцы — ягнёнок (қозы). Мы ласково называем его «қошақан»! Ягнёнок блеет «Мә-ә!», а густая шерсть овечки очень тёплая."
+        data-ru-tip="Ласково назовите малыша «менің қошақаным» (мой ягнёночек) и потренируйте слово «Жұмсақ!» (мягкая).">
+        <div class="slide-caption"><span>Разворот 5 (Стр. 9–10) — Қой мен қошақан</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_05_sheep_lamb.jpg" alt="Қой мен ақ қошақан" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 36%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Төрт түлік</div>
+              <h3 class="spread-heading">Қой мен қошақан</h3>
+
+              <div class="speech-trigger" data-sound="05_lamb_bleat" onclick="pulseHotspot('lamb-hotspot', '05_lamb_bleat', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Мә-ә!
+                  </span>
+                </div>
+                <div class="phrase">«Мә-ә, мә-ә! Жүгір, ақ қошақан!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Қойдың төлі&nbsp;— <strong>қозы</strong>. Біз оны еркелетіп <strong>«қошақан»</strong> дейміз! Қошақан «Мә-ә!» деп маңырайды, ал қойдың қалың <strong>жүні</strong> өте жылы болады.
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Қошақан қалай маңырайды? Айтшы: «Мә-ә!» Қошақанның жүні қандай? Айтшы: «Жұмсақ!»
+            </div>
+          </div>
+
+          <div id="lamb-hotspot" class="art-hotspot" style="top: 38%; left: 69%; width: 23%; height: 40%;" onclick="pulseHotspot('lamb-hotspot', '05_lamb_bleat', null)"></div>
+
+          <div class="callout" style="top: 20%; left: 61%;">Қой</div>
+          <div class="callout" style="bottom: 13%; left: 56%;">Жұмсақ жүн</div>
+          <div class="callout" style="bottom: 13%; left: 78%;">Қошақан</div>
+
+          <span class="page-num left">9</span>
+          <span class="page-num right">10</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: SPREAD 6 (GOAT & NIMBLE KID ON ROCK — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="11–12-бет: Ешкі мен лақ"
+        data-ru-phrase="Ме-е! Смотри, козлёнок прыгнул на камень!"
+        data-ru-fact="Детёныш козы — козлёнок (лақ). Маленький козлёнок очень шустрый, прыгает с камня на камень! А у мамы-козы на голове два рога и маленькая бородка."
+        data-ru-tip="Подпрыгните вместе с малышом на счёт: «Бір, екі, секір!» (Раз, два, прыг!) и найдите два рожка (екі мүйіз) у мамы-козы.">
+        <div class="slide-caption"><span>Разворот 6 (Стр. 11–12) — Ешкі мен лақ</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_06_goat_kid.jpg" alt="Ешкі мен тасқа секірген лақ" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 36%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Төрт түлік</div>
+              <h3 class="spread-heading">Ешкі мен лақ</h3>
+
+              <div class="speech-trigger" data-sound="06_goat_jump" onclick="pulseHotspot('kid-hotspot', '06_goat_jump', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Бә-ә!
+                  </span>
+                </div>
+                <div class="phrase">«Бә-ә! Қарашы, лақ тасқа секірді!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Ешкінің төлі&nbsp;— <strong>лақ</strong>. Кішкентай лақ өте ширақ, тастан тасқа секіреді! Ал ана <strong>ешкінің</strong> басында екі мүйізі мен кішкентай сақалы бар.
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Лақ сияқты сен де секірші: «Бір, екі, секір!» Ешкінің мүйізі қайда? Көрсетші!
+            </div>
+          </div>
+
+          <div id="kid-hotspot" class="art-hotspot" style="top: 40%; left: 59%; width: 18%; height: 35%;" onclick="pulseHotspot('kid-hotspot', '06_goat_jump', null)"></div>
+
+          <div class="callout" style="top: 11%; left: 74%;">Екі мүйіз</div>
+          <div class="callout" style="top: 42%; left: 86%;">Ешкі</div>
+          <div class="callout" style="top: 36%; left: 60%;">Лақ</div>
+
+          <span class="page-num left">11</span>
+          <span class="page-num right">12</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: SPREAD 7 (MARE & FOAL ON ZHAILAU — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="13–14-бет: Бие мен құлыншақ"
+        data-ru-phrase="И-го-го! Жеребёночек, скачи скорей!"
+        data-ru-fact="Детёныш лошади — жеребёнок (құлын). Его мама — кобыла (бие). Быстрый жеребёночек ржёт «И-һа-һа!» и скачет вместе с мамой по просторному жайлау!"
+        data-ru-tip="Поцокайте языком, изображая топот копыт, и попросите показать длинную гриву кобылы (ұзын жал) и жеребёнка (құлыншақ).">
+        <div class="slide-caption"><span>Разворот 7 (Стр. 13–14) — Бие мен құлыншақ</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_07_mare_foal.jpg" alt="Кең жайлаудағы ана бие мен құлыншақ" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 36%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Кең жайлау</div>
+              <h3 class="spread-heading">Бие мен құлыншақ</h3>
+
+              <div class="speech-trigger" data-sound="07_foal_whinny" onclick="pulseHotspot('foal-hotspot', '07_foal_whinny', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    И-һа-һа!
+                  </span>
+                </div>
+                <div class="phrase">«И-һа-һа! Құлыншақ, тез-тез шап!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Жылқының төлі&nbsp;— <strong>құлын</strong>. Анасы&nbsp;— <strong>бие</strong>. Жүйрік <strong>құлыншақ</strong> «И-һа-һа!» деп кісінеп, кең жайлауда анасымен бірге шауып жүр!
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Құлыншақ қалай кісінейді? Айтшы: «И-һа-һа!» Биенің ұзын жалы қайда? Көрсетші!
+            </div>
+          </div>
+
+          <div id="foal-hotspot" class="art-hotspot" style="top: 42%; left: 69%; width: 23%; height: 44%;" onclick="pulseHotspot('foal-hotspot', '07_foal_whinny', null)"></div>
+
+          <div class="callout" style="top: 23%; left: 53.5%;">Ана бие</div>
+          <div class="callout" style="top: 25%; left: 67%;">Ұзын жал</div>
+          <div class="callout" style="bottom: 8%; left: 77%;">Құлыншақ</div>
+
+          <span class="page-num left">13</span>
+          <span class="page-num right">14</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 8: SPREAD 8 (TWO-HUMPED CAMEL & BOTAKAN — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="15–16-бет: Түйе мен ботақан"
+        data-ru-phrase="Бо-о! Привет, милый верблюжоночек!"
+        data-ru-fact="Детёныш верблюда — верблюжонок (бота). Мама-верблюдица протяжно ревёт «Бө-ө!» и нюхает своего верблюжонка. Смотри, на спине у большого верблюда два горба!"
+        data-ru-tip="Посчитайте два пушистых горба у верблюдицы: «Бір, екі!» и покажите большие красивые глазки верблюжонка (ботақан).">
+        <div class="slide-caption"><span>Разворот 8 (Стр. 15–16) — Түйе мен ботақан</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_08_camel_botakan.jpg" alt="Қос өркешті ана түйе мен ботақан" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 38%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Төрт түлік</div>
+              <h3 class="spread-heading">Түйе мен ботақан</h3>
+
+              <div class="speech-trigger" data-sound="08_camel_call" onclick="pulseHotspot('botakan-hotspot', '08_camel_call', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Бө-ө!
+                  </span>
+                </div>
+                <div class="phrase">«Бө-ө! Сәлем, сүйкімді ботақан!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Түйенің төлі&nbsp;— <strong>бота</strong>. Ана <strong>түйе</strong> «Бө-ө!» деп боздап, ботақанын иіскейді. Қарашы, үлкен түйенің арқасында <strong>екі өркеші</strong> бар!
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Түйенің өркешін бірге санайық: «Бір, екі!» Ботақанның әдемі көзі қайда? Көрсетші!
+            </div>
+          </div>
+
+          <div id="botakan-hotspot" class="art-hotspot" style="top: 43%; left: 53%; width: 16%; height: 46%;" onclick="pulseHotspot('botakan-hotspot', '08_camel_call', null)"></div>
+
+          <div class="callout" style="top: 9%; left: 76%;">Екі өркеш</div>
+          <div class="callout" style="top: 52%; left: 84%;">Ана түйе</div>
+          <div class="callout" style="bottom: 7%; left: 54%;">Ботақан</div>
+
+          <span class="page-num left">15</span>
+          <span class="page-num right">16</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 9: SPREAD 9 (GIFTS OF AUYL: ATA, AZHE & DASTARKHAN — FINAL WATERCOLOR) ==================== -->
+      <section class="book-slide" data-title="17–18-бет: Ауылдың дәмді сыйы"
+        data-ru-phrase="Ам-ам! Вкусное молоко и курт! Спасибо!"
+        data-ru-fact="Мы приехали в аул в гости к дедушке и бабушке! Корова даёт нам белое молоко, айран и курт, а курочка даёт яйца. Из мягкой овечьей шерсти наша бабушка вяжет тёплые носочки!"
+        data-ru-tip="Утром за завтраком повторяйте эту связь на своей кухне: «Ақ сүтті кім берді? — Сиыр! Рақмет!» (Кто дал белое молоко? — Корова! Спасибо!).">
+        <div class="slide-caption"><span>Разворот 9 (Стр. 17–18) — Ауылдың дәмді сыйы (Ата мен Әже)</span><span>Готовая акварель</span></div>
+        <div class="board-spread" style="background:#FAF6EC;">
+          <div class="paper-grain"></div>
+          <img class="spread-bg-right" src="assets/spread_09_auyl_dastarkhan.jpg" alt="Ата мен әженің ауылындағы ақ дастарқан" />
+          <div style="position:absolute; inset:0; background:linear-gradient(90deg, #FAF6EC 0%, #FAF6EC 36%, rgba(250,246,236,0) 47%); z-index:2; pointer-events:none;"></div>
+
+          <div class="interactive-hint">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
+            Дастарқанды бас!
+          </div>
+
+          <div class="left-column">
+            <div>
+              <div class="kicker">Ата мен әженің ауылы</div>
+              <h3 class="spread-heading">Ауылдың дәмді сыйы!</h3>
+
+              <div class="speech-trigger" data-sound="09_milk_pour" onclick="pulseHotspot('dastarkhan-hotspot', '09_milk_pour', this)">
+                <div class="speech-header">
+                  <span class="tag">Ойын тіркесі</span>
+                  <span class="sound-badge">
+                    <svg class="spk-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <span class="eq-bars"><i></i><i></i><i></i></span>
+                    Рақмет!
+                  </span>
+                </div>
+                <div class="phrase">«Ам-ам! Дәмді сүт пен құрт! Рақмет!»</div>
+              </div>
+
+              <p class="montessori-fact">
+                Біз ауылға <strong>ата мен әжеге</strong> қонаққа келдік! Сиыр бізге ақ <strong>сүт</strong>, <strong>айран</strong> және <strong>құрт</strong> береді, ал тауық <strong>жұмыртқа</strong> береді. Қойдың жұмсақ жүнінен әжеміз жылы <strong>шұлық</strong> тоқиды!
+              </p>
+            </div>
+
+            <div class="dialog-prompt">
+              Сүт пен құрт қайда? Ал жылы шұлық қайда? Көрсетші! Жануарларға бірге айтайық: «Рақмет!»
+            </div>
+          </div>
+
+          <div id="dastarkhan-hotspot" class="art-hotspot" style="top: 60%; left: 72%; width: 26%; height: 35%;" onclick="pulseHotspot('dastarkhan-hotspot', '09_milk_pour', null)"></div>
+
+          <div class="callout" style="bottom: 6%; left: 64%;">Ақ сүт пен құрт</div>
+          <div class="callout" style="top: 56%; left: 85%;">Жұмыртқа</div>
+          <div class="callout" style="bottom: 4%; left: 81%;">Жылы жүн шұлық</div>
+
+          <span class="page-num left">17</span>
+          <span class="page-num right">18</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: SPREAD 10 (8 MONTESSORI BABY CARDS + PARENT GLOSSARY) ==================== -->
+      <section class="book-slide" data-title="19–20-бет: Сөздік және ойын"
+        data-ru-phrase="Найди малышей и скажи по-казахски!"
+        data-ru-fact="8 карточек всех детёнышей книги (при нажатии звучит настоящий голос животного!) + шпаргалка для родителей."
+        data-ru-tip="Нажимайте на любую карточку вместе с малышом: слушайте живой голос и просите назвать малыша по-казахски!">
+        <div class="slide-caption"><span>Разворот 10 (Стр. 19–20) — Карточки детёнышей + Шпаргалка родителям</span><span>Готово</span></div>
+        <div class="board-spread">
+          <div class="paper-grain"></div>
+          <div class="spread-10-grid">
+            <!-- Page 19: 8 Montessori Baby Animal Cards -->
+            <div class="half-page">
+              <div>
+                <div class="kicker">Монтессори ойыны</div>
+                <h3 class="spread-heading" style="font-size:19.5px; margin-bottom:3px;">Төлдерді тап та, қазақша айт!</h3>
+                <p style="font-size:11.8px; color:var(--ink-soft);">Суретті саусағыңмен көрсет те, атын және дыбысын айт:</p>
+              </div>
+
+              <div class="wc-cards-grid">
+                <div class="wc-card" onclick="pickAnimalCard(this, '01_chicks_chirp')"><img src="assets/cards/card_01_balapan.jpg" alt="Балапан"/><div class="lbl">Балапан</div></div>
+                <div class="wc-card" onclick="pickAnimalCard(this, '02_kitten_meow')"><img src="assets/cards/card_02_margau.jpg" alt="Марғау"/><div class="lbl">Марғау</div></div>
+                <div class="wc-card" onclick="pickAnimalCard(this, '03_puppy_bark')"><img src="assets/cards/card_03_kushik.jpg" alt="Күшік"/><div class="lbl">Күшік</div></div>
+                <div class="wc-card" onclick="pickAnimalCard(this, '04_cow_moo')"><img src="assets/cards/card_04_buzau.jpg" alt="Бұзау"/><div class="lbl">Бұзау</div></div>
+                <div class="wc-card" onclick="pickAnimalCard(this, '05_lamb_bleat')"><img src="assets/cards/card_05_qoshaqan.jpg" alt="Қошақан"/><div class="lbl">Қошақан</div></div>
+                <div class="wc-card" onclick="pickAnimalCard(this, '06_goat_jump')"><img src="assets/cards/card_06_laq.jpg" alt="Лақ"/><div class="lbl">Лақ</div></div>
+                <div class="wc-card" onclick="pickAnimalCard(this, '07_foal_whinny')"><img src="assets/cards/card_07_qulynshaq.jpg" alt="Құлыншақ"/><div class="lbl">Құлыншақ</div></div>
+                <div class="wc-card" onclick="pickAnimalCard(this, '08_camel_call')"><img src="assets/cards/card_08_botakan.jpg" alt="Ботақан"/><div class="lbl">Ботақан</div></div>
+              </div>
+
+              <div class="dialog-prompt" style="margin-top:2px;">
+                Жарайсың! Енді ойыншық жануарларыңды жина да, «Анасы қайда, төлі қайда?» деп ойнайық!
+              </div>
+            </div>
+
+            <!-- Page 20: Parent Helper + Glossary + QR -->
+            <div class="half-page parent-side">
+              <div>
+                <div class="kicker">Ата-анаға көмекші бет • Шпаргалка родителям</div>
+                <h3 class="spread-heading" style="font-size:17.5px; margin-bottom:3px;">Кто чей малыш и как говорит по-казахски</h3>
+
+                <table class="glossary-table">
+                  <tr><td class="kk">тауық — балапан</td><td class="snd">шиқ-шиқ (шиқылдайды)</td><td class="ru">курица — цыплёнок</td></tr>
+                  <tr><td class="kk">мысық — марғау</td><td class="snd">мияу (мияулайды)</td><td class="ru">кошка — котёнок</td></tr>
+                  <tr><td class="kk">ит (төбет) — күшік</td><td class="snd">ауп-ауп (үреді)</td><td class="ru">собака — щенок</td></tr>
+                  <tr><td class="kk">сиыр — бұзау</td><td class="snd">мө-ө (мөңірейді)</td><td class="ru">корова — телёнок</td></tr>
+                  <tr><td class="kk">қой — қозы (қошақан)</td><td class="snd">мә-ә (маңырайды)</td><td class="ru">овца — ягнёнок</td></tr>
+                  <tr><td class="kk">ешкі — лақ</td><td class="snd">бә-ә (секіреді)</td><td class="ru">коза — козлёнок</td></tr>
+                  <tr><td class="kk">бие — құлын (құлыншақ)</td><td class="snd">и-һа-һа (кісінейді)</td><td class="ru">кобыла — жеребёнок</td></tr>
+                  <tr><td class="kk">түйе — бота (ботақан)</td><td class="snd">бө-ө (боздайды)</td><td class="ru">верблюд — верблюжонок</td></tr>
+                  <tr><td class="kk">ақ сүт / айран / құрт</td><td class="snd">ішеміз / жейміз</td><td class="ru">молоко / айран / курт</td></tr>
+                  <tr><td class="kk">жұмсақ жүн / жылы шұлық</td><td class="snd">әжеміз тоқиды</td><td class="ru">мягкая шерсть / тёплые носочки</td></tr>
+                  <tr><td class="kk">Бері кел! / Рақмет!</td><td class="snd">күнделікті сөздер</td><td class="ru">Иди сюда! / Спасибо!</td></tr>
+                </table>
+              </div>
+
+              <div class="qr-box">
+                <a href="https://pi1egrim.github.io/kazakh-books/book-02-domestic-animals/" target="_blank" rel="noopener" title="Интерактивная версия с голосами животных" style="line-height:0; flex-shrink:0;">
+                  <svg class="qr-code-svg" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="QR-код интерактивной книги с голосами животных">
+                    <rect width="41" height="41" rx="2.2" fill="#ffffff" stroke="#D9CCB0" stroke-width="0.7"/>
+                    <path fill="#231E1A" d="M2,2h7v1h-7zM11,2h2v1h-2zM16,2h5v1h-5zM22,2h1v1h-1zM24,2h1v1h-1zM26,2h2v1h-2zM30,2h1v1h-1zM32,2h7v1h-7zM2,3h1v1h-1zM8,3h1v1h-1zM15,3h3v1h-3zM21,3h1v1h-1zM23,3h1v1h-1zM28,3h3v1h-3zM32,3h1v1h-1zM38,3h1v1h-1zM2,4h1v1h-1zM4,4h3v1h-3zM8,4h1v1h-1zM10,4h2v1h-2zM14,4h1v1h-1zM16,4h1v1h-1zM21,4h4v1h-4zM26,4h1v1h-1zM28,4h2v1h-2zM32,4h1v1h-1zM34,4h3v1h-3zM38,4h1v1h-1zM2,5h1v1h-1zM4,5h3v1h-3zM8,5h1v1h-1zM10,5h4v1h-4zM15,5h5v1h-5zM21,5h1v1h-1zM24,5h1v1h-1zM26,5h2v1h-2zM29,5h1v1h-1zM32,5h1v1h-1zM34,5h3v1h-3zM38,5h1v1h-1zM2,6h1v1h-1zM4,6h3v1h-3zM8,6h1v1h-1zM10,6h1v1h-1zM13,6h1v1h-1zM16,6h2v1h-2zM20,6h2v1h-2zM25,6h1v1h-1zM27,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM34,6h3v1h-3zM38,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h2v1h-2zM14,7h5v1h-5zM20,7h1v1h-1zM24,7h1v1h-1zM26,7h5v1h-5zM32,7h1v1h-1zM38,7h1v1h-1zM2,8h7v1h-7zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h1v1h-1zM32,8h7v1h-7zM10,9h4v1h-4zM16,9h1v1h-1zM18,9h1v1h-1zM25,9h1v1h-1zM29,9h1v1h-1zM2,10h1v1h-1zM4,10h5v1h-5zM14,10h1v1h-1zM17,10h1v1h-1zM20,10h9v1h-9zM32,10h5v1h-5zM3,11h1v1h-1zM5,11h3v1h-3zM9,11h1v1h-1zM11,11h1v1h-1zM17,11h2v1h-2zM27,11h1v1h-1zM30,11h1v1h-1zM33,11h1v1h-1zM36,11h2v1h-2zM2,12h2v1h-2zM5,12h1v1h-1zM8,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM16,12h1v1h-1zM19,12h2v1h-2zM22,12h1v1h-1zM24,12h7v1h-7zM32,12h2v1h-2zM37,12h2v1h-2zM4,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM12,13h2v1h-2zM18,13h1v1h-1zM20,13h1v1h-1zM23,13h3v1h-3zM29,13h2v1h-2zM32,13h4v1h-4zM38,13h1v1h-1zM3,14h1v1h-1zM8,14h1v1h-1zM11,14h5v1h-5zM19,14h1v1h-1zM25,14h4v1h-4zM31,14h4v1h-4zM36,14h3v1h-3zM2,15h2v1h-2zM6,15h2v1h-2zM9,15h1v1h-1zM11,15h3v1h-3zM18,15h6v1h-6zM25,15h3v1h-3zM30,15h1v1h-1zM33,15h1v1h-1zM7,16h2v1h-2zM10,16h5v1h-5zM16,16h2v1h-2zM19,16h1v1h-1zM22,16h2v1h-2zM26,16h1v1h-1zM29,16h1v1h-1zM31,16h5v1h-5zM38,16h1v1h-1zM2,17h1v1h-1zM4,17h2v1h-2zM9,17h3v1h-3zM19,17h3v1h-3zM23,17h4v1h-4zM28,17h1v1h-1zM31,17h4v1h-4zM37,17h1v1h-1zM4,18h2v1h-2zM8,18h2v1h-2zM13,18h3v1h-3zM17,18h2v1h-2zM21,18h1v1h-1zM23,18h1v1h-1zM26,18h4v1h-4zM31,18h2v1h-2zM34,18h1v1h-1zM36,18h1v1h-1zM3,19h2v1h-2zM6,19h1v1h-1zM9,19h2v1h-2zM12,19h4v1h-4zM17,19h1v1h-1zM19,19h2v1h-2zM22,19h1v1h-1zM24,19h1v1h-1zM26,19h1v1h-1zM31,19h1v1h-1zM33,19h1v1h-1zM35,19h1v1h-1zM37,19h1v1h-1zM2,20h1v1h-1zM4,20h2v1h-2zM7,20h5v1h-5zM13,20h3v1h-3zM17,20h3v1h-3zM21,20h1v1h-1zM24,20h1v1h-1zM27,20h4v1h-4zM33,20h3v1h-3zM37,20h2v1h-2zM3,21h1v1h-1zM5,21h2v1h-2zM11,21h2v1h-2zM17,21h1v1h-1zM21,21h5v1h-5zM28,21h1v1h-1zM31,21h5v1h-5zM38,21h1v1h-1zM2,22h3v1h-3zM6,22h1v1h-1zM8,22h2v1h-2zM13,22h5v1h-5zM19,22h1v1h-1zM21,22h1v1h-1zM24,22h7v1h-7zM32,22h1v1h-1zM34,22h1v1h-1zM36,22h1v1h-1zM4,23h1v1h-1zM6,23h1v1h-1zM9,23h1v1h-1zM11,23h2v1h-2zM15,23h2v1h-2zM18,23h1v1h-1zM20,23h3v1h-3zM25,23h1v1h-1zM27,23h1v1h-1zM30,23h2v1h-2zM35,23h1v1h-1zM2,24h1v1h-1zM4,24h2v1h-2zM8,24h1v1h-1zM12,24h1v1h-1zM15,24h1v1h-1zM17,24h2v1h-2zM20,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM28,24h3v1h-3zM32,24h4v1h-4zM37,24h2v1h-2zM2,25h1v1h-1zM4,25h1v1h-1zM6,25h2v1h-2zM10,25h1v1h-1zM12,25h3v1h-3zM18,25h1v1h-1zM28,25h1v1h-1zM30,25h2v1h-2zM33,25h2v1h-2zM37,25h1v1h-1zM2,26h3v1h-3zM6,26h1v1h-1zM8,26h3v1h-3zM12,26h1v1h-1zM15,26h2v1h-2zM20,26h1v1h-1zM22,26h3v1h-3zM26,26h4v1h-4zM31,26h2v1h-2zM34,26h1v1h-1zM36,26h2v1h-2zM2,27h3v1h-3zM9,27h3v1h-3zM16,27h4v1h-4zM25,27h3v1h-3zM30,27h2v1h-2zM33,27h1v1h-1zM35,27h1v1h-1zM2,28h1v1h-1zM6,28h4v1h-4zM12,28h1v1h-1zM14,28h3v1h-3zM19,28h1v1h-1zM22,28h1v1h-1zM29,28h2v1h-2zM32,28h1v1h-1zM35,28h4v1h-4zM2,29h1v1h-1zM9,29h4v1h-4zM15,29h2v1h-2zM18,29h1v1h-1zM23,29h4v1h-4zM28,29h2v1h-2zM31,29h3v1h-3zM35,29h1v1h-1zM37,29h2v1h-2zM2,30h1v1h-1zM5,30h1v1h-1zM7,30h4v1h-4zM13,30h2v1h-2zM16,30h1v1h-1zM19,30h1v1h-1zM24,30h1v1h-1zM27,30h2v1h-2zM30,30h7v1h-7zM38,30h1v1h-1zM10,31h4v1h-4zM19,31h5v1h-5zM25,31h1v1h-1zM28,31h3v1h-3zM34,31h2v1h-2zM2,32h7v1h-7zM11,32h1v1h-1zM13,32h3v1h-3zM17,32h3v1h-3zM23,32h1v1h-1zM26,32h1v1h-1zM30,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM36,32h3v1h-3zM2,33h1v1h-1zM8,33h1v1h-1zM10,33h1v1h-1zM12,33h3v1h-3zM19,33h3v1h-3zM23,33h2v1h-2zM26,33h1v1h-1zM28,33h1v1h-1zM30,33h1v1h-1zM34,33h2v1h-2zM37,33h1v1h-1zM2,34h1v1h-1zM4,34h3v1h-3zM8,34h1v1h-1zM10,34h3v1h-3zM15,34h1v1h-1zM17,34h2v1h-2zM21,34h1v1h-1zM23,34h1v1h-1zM25,34h1v1h-1zM27,34h8v1h-8zM36,34h2v1h-2zM2,35h1v1h-1zM4,35h3v1h-3zM8,35h1v1h-1zM10,35h2v1h-2zM13,35h1v1h-1zM17,35h1v1h-1zM19,35h2v1h-2zM22,35h4v1h-4zM31,35h2v1h-2zM34,35h1v1h-1zM36,35h1v1h-1zM38,35h1v1h-1zM2,36h1v1h-1zM4,36h3v1h-3zM8,36h1v1h-1zM10,36h4v1h-4zM17,36h5v1h-5zM23,36h1v1h-1zM26,36h1v1h-1zM28,36h1v1h-1zM37,36h2v1h-2zM2,37h1v1h-1zM8,37h1v1h-1zM15,37h3v1h-3zM21,37h4v1h-4zM29,37h4v1h-4zM34,37h1v1h-1zM38,37h1v1h-1zM2,38h7v1h-7zM10,38h2v1h-2zM14,38h2v1h-2zM17,38h3v1h-3zM21,38h2v1h-2zM24,38h5v1h-5zM32,38h1v1h-1zM34,38h5v1h-5z"/>
+                  </svg>
+                </a>
+                <div>
+                  <h4>Дыбысты кітап + ауыл дыбыстары</h4>
+                  <p>Наведите камеру телефона: откроется интерактивная книга с настоящими голосами жеребёнка, верблюжонка, ягнёнка и котёнка.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <span class="page-num left">19</span>
+          <span class="page-num right">20</span>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 11: BACK COVER ==================== -->
+      <section class="book-slide" data-title="Артқы мұқаба"
+        data-ru-phrase="Познаём настоящий мир по-казахски!"
+        data-ru-fact="Другие книги серии: «Вулканы и динозавры» (3–6 лет) и «Спорткары и скорость» (3–6 лет)."
+        data-ru-tip="Книга прочитана! Похвалите малыша: «Жарайсың!» (Молодец!).">
+        <div class="slide-caption"><span>Артқы мұқаба — Задняя обложка (20 × 20 см)</span><span>Готово</span></div>
+        <div class="cover-wrap">
+          <div class="board-cover back-cover">
+            <div class="back-cover-inner">
+              <div>
+                <span class="cover-pill">Монтессори әдісімен • Алматы</span>
+                <h3 class="spread-heading" style="margin-top:10px; font-size:22px;">Шынайы әлемді қазақша танимыз!</h3>
+                <p class="montessori-fact" style="margin-top:10px; font-size:14.5px;">
+                  Ауылда таң атты! Құлыншақ қалай кісінейді? Ботақан мен қошақан анасын қалай шақырады? Ал ақ сүт пен жылы жүн қайдан келеді? Кітапты аш та, ауылдағы сүйкімді достармен таныс!
+                </p>
+              </div>
+
+              <div style="background:#FAF6EC; border:1.5px solid #DCD0B6; border-radius:15px; padding:12px 15px;">
+                <div style="font-size:10.5px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent);">Сериядағы кітаптар:</div>
+                <div style="font-size:13.5px; font-weight:900; margin-top:4px;">1-кітап: «Жанартаулар мен динозаврлар» (3–6 жас)</div>
+                <div style="font-size:13.5px; font-weight:900; margin-top:2px;">3-кітап: «Спорткарлар мен жылдамдық» (3–6 жас)</div>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; font-size:11px; color:var(--ink-soft);">
+                <div>
+                  <strong>2–4 жас</strong> • Экологиялық таза картон • Қауіпсіз бояу<br/>
+                  Қазақстан Республикасында әзірленген
+                </div>
+                <div class="isbn-placeholder" style="background:#fff; padding:5px 9px; border-radius:8px; border:1px solid #D5C9B0; font-weight:900; letter-spacing:0.08em;">
+                  EAC • ISBN 978-601-00-0000-2
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.book-viewport -->
+
+    <!-- FLIPBOOK BOTTOM CONTROLS -->
+    <div class="flip-controls">
+      <div class="nav-row">
+        <button class="nav-arrow" id="prev-btn" onclick="prevSlide()">← Алдыңғы</button>
+        <div class="page-indicator" id="page-label">Алдыңғы мұқаба (1 / 12)</div>
+        <button class="nav-arrow" id="next-btn" onclick="nextSlide()">Келесі бет →</button>
+      </div>
+      <div class="dots-row" id="dots-container"></div>
+    </div>
+
+    <!-- COLLAPSIBLE PARENT HELPER DRAWER (OUTSIDE BOOK) -->
+    <aside class="parent-drawer" id="parent-drawer">
+      <div class="parent-drawer-head">
+        <strong>💬 Перевод и шпаргалка для родителей (текущий разворот)</strong>
+        <button class="btn" style="padding:2px 10px; font-size:11.5px;" onclick="toggleParentDrawer()">Скрыть</button>
+      </div>
+      <div class="parent-grid">
+        <div>
+          <span class="p-label">Игровая фраза (Слой 1)</span>
+          <span id="parent-ru-phrase"></span>
+        </div>
+        <div>
+          <span class="p-label">Монтессори-факт (Слой 2)</span>
+          <span id="parent-ru-fact"></span>
+        </div>
+      </div>
+      <div class="parent-tip" id="parent-ru-tip"></div>
+    </aside>
+
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.book-slide'));
+    const dotsContainer = document.getElementById('dots-container');
+    const pageLabel = document.getElementById('page-label');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const sidePrev = document.getElementById('side-prev');
+    const sideNext = document.getElementById('side-next');
+    const parentDrawer = document.getElementById('parent-drawer');
+
+    let currentIndex = 0;
+    let soundMuted = false;
+    let activeAudio = null;
+    let activeTriggerEl = null;
+    let pageMode = false;   // phone held upright: one page of the spread at a time
+    let showRight = false;  // in page mode: the right-hand page of the current spread is shown
+
+    slides.forEach((s) => s.classList.toggle('is-spread', !!s.querySelector('.board-spread')));
+
+    const AUDIO_MAP = {
+      '00_page_turn': 'assets/audio/00_page_turn.m4a',
+      '01_chicks_chirp': 'assets/audio/01_chicks_chirp.m4a',
+      '02_kitten_meow': 'assets/audio/02_kitten_meow.m4a',
+      '03_puppy_bark': 'assets/audio/03_puppy_bark.m4a',
+      '04_cow_moo': 'assets/audio/04_cow_moo.m4a',
+      '05_lamb_bleat': 'assets/audio/05_lamb_bleat.m4a',
+      '06_goat_jump': 'assets/audio/06_goat_jump.m4a',
+      '07_foal_whinny': 'assets/audio/07_foal_whinny.m4a',
+      '08_camel_call': 'assets/audio/08_camel_call.m4a',
+      '09_milk_pour': 'assets/audio/09_milk_pour.m4a',
+      '10_card_chime': 'assets/audio/10_card_chime.m4a'
+    };
+
+    function stopActiveAudio() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      if (activeTriggerEl) {
+        activeTriggerEl.classList.remove('is-playing');
+        activeTriggerEl = null;
+      }
+    }
+
+    function playNamedSound(key, triggerEl) {
+      if (soundMuted) return;
+      const src = AUDIO_MAP[key];
+      if (!src) return;
+
+      if (triggerEl && triggerEl === activeTriggerEl && activeAudio && !activeAudio.paused) {
+        stopActiveAudio();
+        return;
+      }
+
+      stopActiveAudio();
+      const audio = new Audio(src);
+      activeAudio = audio;
+      if (triggerEl) {
+        activeTriggerEl = triggerEl;
+        triggerEl.classList.add('is-playing');
+      }
+      audio.addEventListener('ended', () => {
+        if (activeAudio === audio) stopActiveAudio();
+      });
+      audio.addEventListener('error', () => {
+        if (activeAudio === audio) stopActiveAudio();
+      });
+      audio.play().catch(() => {
+        if (activeAudio === audio) stopActiveAudio();
+      });
+    }
+
+    function playTrigger(el) {
+      const key = el.getAttribute('data-sound');
+      playNamedSound(key, el);
+    }
+
+    function pulseHotspot(hotspotId, soundKey, triggerEl) {
+      const trig = triggerEl || document.querySelector(`[data-sound="${soundKey}"]`);
+      if (!triggerEl) stopActiveAudio(); // a tap on the picture always restarts the sound; only the phrase card toggles play/stop
+      playNamedSound(soundKey, trig);
+      const hs = document.getElementById(hotspotId);
+      if (hs) {
+        hs.classList.remove('pulse-hit');
+        void hs.offsetWidth;
+        hs.classList.add('pulse-hit');
+      }
+    }
+
+    function hopKid(triggerEl) {
+      playNamedSound('06_goat_jump', triggerEl);
+      const grp = document.getElementById('kid-svg-group');
+      if (grp) {
+        grp.classList.remove('hopping');
+        void grp.getBoundingClientRect();
+        grp.classList.add('hopping');
+      }
+    }
+
+    function pickAnimalCard(el, soundKey) {
+      playNamedSound(soundKey || '10_card_chime');
+      el.classList.toggle('picked');
+    }
+
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'dot' + (idx === 0 ? ' active' : '');
+      btn.textContent = idx === 0 ? 'М' : (idx === slides.length - 1 ? 'С' : idx);
+      btn.title = s.dataset.title;
+      btn.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(btn);
+    });
+
+    function updateParentDrawer(slide) {
+      document.getElementById('parent-ru-phrase').textContent = slide.dataset.ruPhrase || '';
+      document.getElementById('parent-ru-fact').textContent = slide.dataset.ruFact || '';
+      document.getElementById('parent-ru-tip').textContent = '💡 Совет: ' + (slide.dataset.ruTip || '');
+    }
+
+    function updateFlipUI(direction) {
+      slides.forEach((s, idx) => {
+        s.classList.remove('current', 'anim-next', 'anim-prev');
+        if (idx === currentIndex) {
+          s.classList.add('current');
+          if (direction === 'next') s.classList.add('anim-next');
+          if (direction === 'prev') s.classList.add('anim-prev');
+        }
+      });
+      Array.from(dotsContainer.children).forEach((d, idx) => d.classList.toggle('active', idx === currentIndex));
+      const curSlide = slides[currentIndex];
+      slides.forEach((s) => s.classList.toggle('show-right', s === curSlide && pageMode && showRight));
+      pageLabel.textContent = curSlide.dataset.title + ` (${currentIndex + 1} / ${slides.length})`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === slides.length - 1;
+      sidePrev.disabled = currentIndex === 0;
+      sideNext.disabled = currentIndex === slides.length - 1;
+      updateParentDrawer(curSlide);
+    }
+
+    function playFlipSound() {
+      if (soundMuted) return;
+      const flipSound = new Audio(AUDIO_MAP['00_page_turn']);
+      flipSound.volume = 0.65;
+      flipSound.play().catch(() => {});
+    }
+
+    function keepBookInView() {
+      if (document.body.classList.contains('compact')) {
+        slides[currentIndex].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }
+
+    function goToSlide(idx, direction, startOnRightPage) {
+      const nextIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      if (nextIdx === currentIndex) return;
+      stopActiveAudio();
+      const dir = direction || (nextIdx > currentIndex ? 'next' : 'prev');
+      currentIndex = nextIdx;
+      showRight = !!startOnRightPage;
+      updateFlipUI(dir);
+      playFlipSound();
+      keepBookInView();
+    }
+
+    // In page mode a spread is read in two steps: left page, then right page.
+    function turnPage(toRight) {
+      showRight = toRight;
+      slides[currentIndex].classList.toggle('show-right', toRight);
+      playFlipSound();
+    }
+
+    function nextSlide() {
+      if (pageMode && !showRight && slides[currentIndex].classList.contains('is-spread')) { turnPage(true); return; }
+      if (currentIndex < slides.length - 1) goToSlide(currentIndex + 1, 'next');
+    }
+    function prevSlide() {
+      if (pageMode && showRight) { turnPage(false); return; }
+      if (currentIndex > 0) goToSlide(currentIndex - 1, 'prev', true);
+    }
+
+    function setMode(mode) {
+      stopActiveAudio();
+      document.body.className = 'mode-' + mode;
+      document.getElementById('btn-flip').classList.toggle('active', mode === 'flip');
+      document.getElementById('btn-scroll').classList.toggle('active', mode === 'scroll');
+      fitBook();
+    }
+
+    // The book keeps its 1080x540 design and is scaled as a whole to the screen (CSS: zoom: var(--fit)).
+    function fitBook() {
+      const body = document.body;
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      const flip = body.classList.contains('mode-flip');
+      const availW = vw >= 920 ? vw - 160 : vw - 20;   // from 920px the side arrows need room
+      let fit;
+      let onePage = false;
+      let compact = false;
+
+      if (!flip) {
+        fit = Math.min(1, (vw - 36) / 1080);
+      } else {
+        const chrome = document.querySelector('.toolbar').offsetHeight
+          + document.querySelector('.flip-controls').offsetHeight + 72;
+        const availH = vh - chrome;
+        const spreadFit = Math.min(availW / 1080, availH / 540);
+        if (vh > vw && spreadFit < 0.62) {
+          onePage = true;
+          fit = Math.min(availW / 540, Math.max(availH, vh * 0.5) / 540);
+        } else if (vw > vh && availH / 540 < 0.6) {
+          compact = true;
+          fit = Math.min(availW / 1080, (vh - 14) / 540);
+        } else {
+          fit = spreadFit;
+        }
+      }
+
+      fit = Math.max(0.3, Math.min(fit, 1.6));
+      document.documentElement.style.setProperty('--fit', fit.toFixed(4));
+      body.classList.toggle('compact', compact);
+      body.classList.toggle('page-mode', onePage);
+      if (pageMode !== onePage) {
+        pageMode = onePage;
+        if (!pageMode) showRight = false;
+      }
+      slides.forEach((s, idx) => s.classList.toggle('show-right', idx === currentIndex && pageMode && showRight));
+    }
+
+    function toggleParentDrawer() {
+      const open = parentDrawer.classList.toggle('open');
+      document.getElementById('btn-parent').classList.toggle('forest-active', open);
+      if (open) parentDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function toggleMute() {
+      soundMuted = !soundMuted;
+      if (soundMuted) stopActiveAudio();
+      const btn = document.getElementById('btn-mute');
+      btn.textContent = soundMuted ? '🔇 Звук: выкл' : '🔊 Звук: вкл';
+      btn.classList.toggle('muted', soundMuted);
+    }
+
+    function toggleFullscreen() {
+      if (!(document.fullscreenElement || document.webkitFullscreenElement)) {
+        const root = document.documentElement;
+        const request = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (!request) return; // iPhone Safari has no element Fullscreen API
+        const pending = request.call(root);
+        if (pending && pending.catch) pending.catch(() => {});
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        const pending = exit && exit.call(document);
+        if (pending && pending.catch) pending.catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('mode-flip')) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return; // leave browser shortcuts alone (Alt/Cmd + arrow = Back / Forward)
+      if (e.key === ' ' && e.target.closest && e.target.closest('button, a, input, select, textarea, [onclick]')) return; // Space activates the focused control
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+
+    // Swipe to turn the page: only on the book itself, only mostly-horizontal, not while pinch-zoomed.
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchOnBook = false;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+      touchOnBook = e.touches.length === 1 && !!e.target.closest('.book-viewport');
+    }, {passive: true});
+    document.addEventListener('touchend', (e) => {
+      if (!touchOnBook || e.touches.length > 0) return;
+      if (!document.body.classList.contains('mode-flip')) return;
+      if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0) nextSlide(); else prevSlide();
+    }, {passive: true});
+
+
+    window.addEventListener('resize', fitBook);
+    window.addEventListener('orientationchange', fitBook);
+    window.addEventListener('load', fitBook);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBook);
+
+    fitBook();
+    // No Fullscreen API (iPhone Safari): hide the button instead of leaving a dead control
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) {
+      document.getElementById('btn-fs').style.display = 'none';
+    }
+
+    updateFlipUI();
+  </script>
+</body>
+</html>

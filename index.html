@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шынайы әлемді қазақша танимыз! — Монтессори кітаптары</title>
+  <meta name="description" content="Интерактивные книги-картонки по методу Монтессори на живом казахском языке для детей 2–6 лет: реалистичные иллюстрации, настоящие звуки и подсказки для родителей." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4ECD8;
+      --paper-light: #FAF6EC;
+      --ink: #231E1A;
+      --ink-soft: #52463D;
+      --lava: #BC3819;
+      --accent: #A94719;
+      --accent-bright: #D46524;
+      --forest: #2C5A38;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(ellipse at 50% 20%, #ECE4D2 0%, #D2C8B2 70%, #BBAE97 100%) fixed;
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 44px 20px 40px;
+    }
+
+    /* ---------- Series header ---------- */
+    .hero { text-align: center; margin-bottom: 40px; }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      background: rgba(250, 246, 236, 0.92);
+      border: 1.5px solid rgba(44, 90, 56, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(27px, 5.2vw, 44px);
+      line-height: 1.12;
+      margin: 16px auto 12px;
+      max-width: 17em;
+      text-wrap: balance;
+    }
+
+    .hero .lead {
+      font-size: clamp(15px, 2.1vw, 17.5px);
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 40em;
+      margin: 0 auto;
+      text-wrap: pretty;
+    }
+
+    /* ---------- Book shelf ---------- */
+    .shelf-label {
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(250, 246, 236, 0.9);
+      border: 1.5px solid rgba(35, 30, 26, 0.1);
+      border-radius: 26px;
+      padding: 30px 26px 26px;
+      box-shadow: 0 14px 34px rgba(35, 30, 26, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .book-card:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(35, 30, 26, 0.18); }
+    .book-card:focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 4px; }
+
+    /* Miniature board-book cover: same construction as the reader's cover */
+    .cover {
+      position: relative;
+      width: min(100%, 330px);
+      aspect-ratio: 1 / 1;
+      container-type: inline-size;
+      border-radius: 6px 20px 20px 6px;
+      overflow: hidden;
+      background: var(--paper-light);
+      box-shadow:
+        -6px 0 0 #3C332C,
+        3px 3px 0 #FAF5E8,
+        5px 5px 0 #DED4BE,
+        7px 7px 0 #CBBFA6,
+        0 20px 38px rgba(35, 30, 26, 0.26);
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 3.7%; width: 1%;
+      background: linear-gradient(90deg, rgba(0,0,0,0.18), rgba(255,255,255,0.32), rgba(0,0,0,0.05));
+      z-index: 3;
+    }
+    .cover-type {
+      position: absolute;
+      top: 5%; left: 7%; right: 6%;
+      text-align: center;
+      z-index: 2;
+    }
+    .cover-pill {
+      display: inline-block;
+      font-size: 1.95cqw;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      background: rgba(250, 246, 236, 0.92);
+      border: 1px solid rgba(44, 90, 56, 0.35);
+      padding: 0.75cqw 2.4cqw;
+      border-radius: 999px;
+      margin-bottom: 1.5cqw;
+    }
+    .cover-title {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      font-size: 6.2cqw;
+      line-height: 1.06;
+      color: var(--ink);
+      text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .cover-title .accent-word { color: var(--accent); }
+    .cover-title .lava-word { color: var(--lava); }
+    .cover-title .connector {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 2.15cqw;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      color: var(--ink-soft);
+      margin: 0.75cqw 0;
+    }
+    .cover-sub {
+      margin-top: 1cqw;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 2.7cqw;
+      color: var(--ink-soft);
+    }
+
+    .book-meta { margin-top: 26px; text-align: center; width: 100%; }
+
+    .book-tags { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #EFE6D5;
+      color: var(--ink-soft);
+    }
+    .tag.age { background: var(--forest); color: #fff; }
+
+    .book-meta h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(20px, 2.6vw, 24px);
+      line-height: 1.18;
+      margin-top: 12px;
+      text-wrap: balance;
+    }
+    .book-meta .ru-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .book-meta .ru-desc {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 10px auto 0;
+      max-width: 30em;
+      text-wrap: pretty;
+    }
+
+    .open-btn {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 11px 26px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FAF6EC;
+      box-shadow: 0 6px 16px rgba(35, 30, 26, 0.18);
+      transition: background 0.15s ease;
+    }
+    .book-card:hover .open-btn { background: var(--forest); }
+
+    /* ---------- Parent notes ---------- */
+    .notes {
+      margin-top: 36px;
+      background: rgba(250, 246, 236, 0.82);
+      border: 1.5px solid rgba(44, 90, 56, 0.24);
+      border-radius: 20px;
+      padding: 22px 26px;
+    }
+    .notes h3 {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+    .notes ol {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+    .notes li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 38px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .notes li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 1px;
+      width: 27px; height: 27px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .notes li strong { color: var(--ink); }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 30px 16px 32px; }
+      .hero { margin-bottom: 28px; }
+      .shelf { grid-template-columns: 1fr; gap: 20px; }
+      .book-card { padding: 24px 18px 22px; }
+      .cover { width: min(100%, 300px); }
+      .notes { padding: 18px 18px; }
+      .notes ol { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-card, .open-btn { transition: none; }
+      .book-card:hover { transform: none; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EC'/%3E%3Cpath d='M32 20c-6-4-13-5-20-4v28c7-1 14 0 20 4z' fill='%23D46524'/%3E%3Cpath d='M32 20c6-4 13-5 20-4v28c-7-1-14 0-20 4z' fill='%232C5A38'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://pi1egrim.github.io/kazakh-books/" />
+  <meta property="og:type" content="book" />
+  <meta property="og:title" content="Шынайы әлемді қазақша танимыз! — Монтессори кітаптары" />
+  <meta property="og:description" content="Интерактивные книги-картонки по методу Монтессори на живом казахском языке для детей 2–6 лет: реалистичные иллюстрации, настоящие звуки и подсказки для родителей." />
+  <meta property="og:url" content="https://pi1egrim.github.io/kazakh-books/" />
+  <meta property="og:image" content="https://pi1egrim.github.io/kazakh-books/book-01-volcanoes-dinosaurs/assets/cover_art.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <span class="pill">Монтессори әдісімен • Алматы</span>
+      <h1>Шынайы әлемді қазақша танимыз!</h1>
+      <p class="lead">
+        Интерактивные книги-картонки на живом казахском языке для детей 2–6 лет.
+        Реалистичные иллюстрации, настоящие звуки природы и животных, а для родителей — перевод и подсказки к каждому развороту.
+      </p>
+    </header>
+
+    <div class="shelf-label">Сериядағы кітаптар</div>
+
+    <section class="shelf">
+
+      <a class="book-card" href="book-01-volcanoes-dinosaurs/">
+        <div class="cover">
+          <img src="book-01-volcanoes-dinosaurs/assets/cover_art.jpg" alt="Жанартаулар мен динозаврлар" width="1024" height="1024" />
+          <div class="cover-type">
+            <span class="cover-pill">Монтессори әдісімен • 3–6 жас</span>
+            <div class="cover-title">
+              <span class="lava-word">ЖАНАРТАУЛАР</span>
+              <span class="connector">— М Е Н —</span>
+              ДИНОЗАВРЛАР
+            </div>
+            <div class="cover-sub">Ежелгі әлемге саяхат</div>
+          </div>
+        </div>
+        <div class="book-meta">
+          <div class="book-tags"><span class="tag">1-кітап</span><span class="tag age">3–6 жас</span></div>
+          <h2>Жанартаулар мен динозаврлар</h2>
+          <div class="ru-title">Вулканы и динозавры</div>
+          <p class="ru-desc">Что кипит внутри вулкана, как рычит Ти-Рекс и где в Казахстане находят кости динозавров. 10 разворотов, 13 звуков.</p>
+          <span class="open-btn">Кітапты ашу →</span>
+        </div>
+      </a>
+
+      <a class="book-card" href="book-02-domestic-animals/">
+        <div class="cover">
+          <img src="book-02-domestic-animals/assets/cover_art.jpg" alt="Үй жануарлары мен төлдері" width="1024" height="1024" />
+          <div class="cover-type">
+            <span class="cover-pill">Монтессори әдісімен • 2–4 жас</span>
+            <div class="cover-title">
+              <span class="accent-word">ҮЙ ЖАНУАРЛАРЫ</span>
+              <span class="connector">— М Е Н —</span>
+              ТӨЛДЕРІ
+            </div>
+            <div class="cover-sub">Ауылдағы достар</div>
+          </div>
+        </div>
+        <div class="book-meta">
+          <div class="book-tags"><span class="tag">2-кітап</span><span class="tag age">2–4 жас</span></div>
+          <h2>Үй жануарлары мен төлдері</h2>
+          <div class="ru-title">Домашние животные и их детёныши</div>
+          <p class="ru-desc">Кто чей малыш в ауле и как он говорит: цыплёнок, котёнок, щенок, телёнок, ягнёнок, козлёнок, жеребёнок и верблюжонок. 10 разворотов, живые голоса животных.</p>
+          <span class="open-btn">Кітапты ашу →</span>
+        </div>
+      </a>
+
+    </section>
+
+    <section class="notes">
+      <h3>Как читать с ребёнком</h3>
+      <ol>
+        <li><strong>Листайте</strong> стрелками или свайпом. На телефоне разворот открывается по одной странице.</li>
+        <li><strong>Нажимайте</strong> на игровую фразу и на картинку — зазвучит настоящий звук. Повторите фразу вместе.</li>
+        <li>Кнопка <strong>«Подсказка родителю»</strong> покажет перевод и совет для текущего разворота.</li>
+      </ol>
+    </section>
+
+    <footer>Қазақстан Республикасында әзірленген</footer>
+
+  </main>
+</body>
+</html>
